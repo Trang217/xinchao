@@ -1,7 +1,10 @@
 "use server";
+import { loginSchema } from "@/lib/schema/login";
+import { registerSchema } from "@/lib/schema/register";
 import axios from "axios";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { z } from "zod";
 
 type LoginState = {
   error: string;
@@ -9,23 +12,31 @@ type LoginState = {
 
 type RegisterState = {
   error: string;
+  fieldErrors?: Record<string, string[]>;
 };
 
 export async function loginAction(
   prevState: LoginState,
   formData: FormData,
 ): Promise<LoginState> {
-  const email = formData.get("email");
-  const password = formData.get("password");
+  const loginData = {
+    email: formData.get("email"),
+    password: formData.get("password"),
+  };
+
+  const result = loginSchema.safeParse(loginData);
+
+  if (!result.success) {
+    return {
+      error: result.error.issues[0]?.message ?? "Invalid data",
+    };
+  }
   let token: string;
 
   try {
     const response = await axios.post(
       "http://localhost:8090/api/auth/login",
-      {
-        email,
-        password,
-      },
+      result.data,
       { headers: { "Content-Type": "Application/json" } },
     );
 
@@ -62,18 +73,33 @@ export async function registerAction(
   prevState: RegisterState,
   formData: FormData,
 ): Promise<RegisterState> {
-  const name = formData.get("name");
-  const email = formData.get("email");
-  const password = formData.get("password");
-  const address = formData.get("address");
-  const phoneNumber = formData.get("phoneNumber");
+  // get data from user input
+  const userData = {
+    name: formData.get("name"),
+    email: formData.get("email"),
+    password: formData.get("password"),
+    confirmPassword: formData.get("confirmPassword"),
+    address: formData.get("address"),
+    phoneNumber: formData.get("phoneNumber"),
+  };
 
-  
+  // validate data
+
+  const result = registerSchema.safeParse(userData);
+
+  if (!result.success) {
+    return {
+      error: "",
+      fieldErrors: z.flattenError(result.error).fieldErrors,
+    };
+  }
+
+  const {confirmPassword, ...registerData} = result.data;
 
   try {
     const response = await axios.post(
       "http://localhost:8090/api/auth/register",
-      { name, email, password, address, phoneNumber },
+      registerData,
       {
         headers: { "Content-Type": "Application/json" },
       },
@@ -91,10 +117,4 @@ export async function registerAction(
   }
 
   redirect("/login");
-}
-
-function checkField(fieldName: string, value: FormDataEntryValue | null): void | { error: string } {
-  if (typeof value !== "string" || !value.trim()) {
-    return { error: `${fieldName} is required!` };
-  }
 }

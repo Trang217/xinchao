@@ -1,15 +1,18 @@
 "use client";
 
+import { registerAction } from "@/actions/auth";
+import { ArrowLeft, ArrowRight, Eye, EyeOff } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Eye, EyeOff } from "lucide-react";
 import { useActionState, useState } from "react";
-import { registerAction } from "@/actions/auth";
+import FieldError from "../common/FieldError";
 
 export function RegisterForm() {
   const [passwordVisible, setPasswordVisible] = useState(false);
+  const [confirmPasswordVisible, setConfirmPasswordVisible] = useState(false);
   const [state, formAction, isPending] = useActionState(registerAction, {
     error: "",
+    fieldErrors: {} as Record<string, string[]>,
   });
 
   return (
@@ -70,7 +73,7 @@ export function RegisterForm() {
 
             <form action={formAction} className="auth-form auth-form-register">
               <div className="auth-field">
-                <label htmlFor="register-name">Your name</label>
+                <label htmlFor="register-name">Your name *</label>
                 <input
                   id="register-name"
                   name="name"
@@ -78,10 +81,11 @@ export function RegisterForm() {
                   autoComplete="name"
                   placeholder="How should we call you?"
                 />
+                <FieldError errors={state.fieldErrors?.name} />
               </div>
 
               <div className="auth-field">
-                <label htmlFor="register-email">Email address</label>
+                <label htmlFor="register-email">Email *</label>
                 <input
                   id="register-email"
                   name="email"
@@ -89,10 +93,11 @@ export function RegisterForm() {
                   autoComplete="email"
                   placeholder="you@example.com"
                 />
+                <FieldError errors={state.fieldErrors?.email} />
               </div>
 
               <div className="auth-field">
-                <label htmlFor="register-password">Password</label>
+                <label htmlFor="register-password">Password *</label>
                 <div className="auth-password-wrap">
                   <input
                     id="register-password"
@@ -101,6 +106,7 @@ export function RegisterForm() {
                     autoComplete="new-password"
                     placeholder="Create a password"
                   />
+
                   <button
                     className="password-toggle"
                     type="button"
@@ -116,10 +122,43 @@ export function RegisterForm() {
                     )}
                   </button>
                 </div>
+                <FieldError errors={state.fieldErrors?.password} />
               </div>
 
               <div className="auth-field">
-                <label htmlFor="register-address">Address</label>
+                <label htmlFor="register-confirmPassword">
+                  Confirmed Password *
+                </label>
+                <div className="auth-password-wrap">
+                  <input
+                    id="register-confirmPassword"
+                    name="confirmPassword"
+                    type={confirmPasswordVisible ? "text" : "password"}
+                    autoComplete="new-password"
+                    placeholder="Repeat password"
+                  />
+                  <button
+                    className="password-toggle"
+                    type="button"
+                    aria-label={
+                      confirmPasswordVisible ? "Hide password" : "Show password"
+                    }
+                    onClick={() =>
+                      setConfirmPasswordVisible((visible) => !visible)
+                    }
+                  >
+                    {confirmPasswordVisible ? (
+                      <EyeOff size={18} aria-hidden="true" />
+                    ) : (
+                      <Eye size={18} aria-hidden="true" />
+                    )}
+                  </button>
+                </div>
+                <FieldError errors={state.fieldErrors?.confirmPassword} />
+              </div>
+
+              <div className="auth-field">
+                <label htmlFor="register-address">Address *</label>
                 <input
                   id="register-address"
                   name="address"
@@ -127,10 +166,11 @@ export function RegisterForm() {
                   autoComplete="street-address"
                   placeholder="Street address"
                 />
+                <FieldError errors={state.fieldErrors?.address} />
               </div>
 
               <div className="auth-field">
-                <label htmlFor="register-phone">Phone number</label>
+                <label htmlFor="register-phone">Phone number *</label>
                 <input
                   id="register-phone"
                   name="phoneNumber"
@@ -138,11 +178,22 @@ export function RegisterForm() {
                   autoComplete="tel"
                   placeholder="Your phone number"
                 />
+                <FieldError errors={state.fieldErrors?.phoneNumber} />
               </div>
 
-              <button className="auth-submit" type="submit">
-                Create account <ArrowRight size={17} aria-hidden="true" />
+              <button
+                disabled={isPending}
+                className="auth-submit"
+                type="submit"
+              >
+                {isPending ? "Creating your account..." : "Create account"}{" "}
+                <ArrowRight size={17} aria-hidden="true" />
               </button>
+              {state.error && (
+                <p role="alert" className="text-sm text-red-500">
+                  {state.error}
+                </p>
+              )}
             </form>
 
             <p className="auth-switch">
