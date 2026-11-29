@@ -36,7 +36,7 @@ export async function Header() {
 
         <div className="header-actions">
           {token ? (
-            <Link className="login-link" href="/login">
+            <Link className="login-link" href="/profile">
               <UserRound size={17} strokeWidth={1.8} aria-hidden="true" />
               <span>My profile</span>
             </Link>
