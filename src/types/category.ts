@@ -1,5 +1,10 @@
-export interface CategoryDto {
-  id?: number;
+export interface CreateCategoryInfo {
   name: string;
+  description: string;
+}
+
+export interface UpdateCategoryInfo {
+  id: number;
+  name?: string;
   description?: string;
 }

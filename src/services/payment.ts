@@ -1,7 +1,6 @@
-import axios from "axios";
-import ApiUserService from "./api_user_service";
-import { headers } from "next/headers";
 import { InitializePaymentInfo, UpdatePaymentInfo } from "@/types/payment";
+import axios from "axios";
+import ApiUserService from "./user";
 
 export default class ApiPaymentService {
   static BASE_URL = "http://localhost:8090/api/payment";

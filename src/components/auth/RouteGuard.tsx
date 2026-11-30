@@ -1,7 +1,7 @@
 "use client";
-import ApiUserService from "@/services/api_user_service";
+import ApiUserService from "@/services/user";
 import { useRouter } from "next/navigation";
-import { ReactNode, useEffect, useState } from "react";
+import { ReactNode } from "react";
 
 interface RouteGuardProps {
   children: ReactNode;
