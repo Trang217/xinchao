@@ -15,6 +15,7 @@ import {
   UserRound,
 } from "lucide-react";
 import ProfileAvatar from "@/components/profile/ProfileAvatar";
+import { requireLogin } from "@/lib/auth";
 
 function ProfileField({
   id,
@@ -292,7 +293,8 @@ function ChangePassword() {
   );
 }
 
-export default function ProfilePage() {
+export default async function ProfilePage() {
+  await requireLogin();
   return (
     <>
       <Suspense fallback={<div className="h-22 bg-[#fbf8f1]" aria-hidden="true" />}>

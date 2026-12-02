@@ -131,7 +131,7 @@ a {
   gap: 22px;
 }
 
-.login-link,
+.login-link,.logout-link,
 .cart-link {
   display: inline-flex;
   align-items: center;
@@ -140,6 +140,7 @@ a {
   transition: color 180ms ease;
 }
 
+.logout-link:hover,
 .login-link:hover,
 .cart-link:hover {
   color: var(--terracotta);
@@ -1021,7 +1022,8 @@ a {
     gap: 14px;
     margin-left: auto;
   }
-
+  
+  .logout-link span,
   .login-link span,
   .cart-link > span:not(.cart-count) {
     display: none;

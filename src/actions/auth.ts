@@ -32,6 +32,7 @@ export async function loginAction(
     };
   }
   let token: string;
+  let roles: string[0];
 
   try {
     const response = await axios.post(
@@ -41,10 +42,16 @@ export async function loginAction(
     );
 
     token = response.data.data.token;
+    roles = response.data.data.roles;
 
     if (!token) {
       return { error: "Token not found" };
     }
+
+    if (!roles) {
+      return { error: "Roles not found" };
+    }
+
 
     console.log("login successful: ", response.data);
   } catch (error: unknown) {
@@ -59,6 +66,14 @@ export async function loginAction(
 
   const cookieStore = await cookies();
   cookieStore.set("auth_token", token, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/",
+    maxAge: 60 * 60 * 24 * 30,
+  });
+
+  cookieStore.set("auth_roles", JSON.stringify(roles), {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
@@ -117,4 +132,11 @@ export async function registerAction(
   }
 
   redirect("/login");
+}
+
+export async function logoutAction(){
+  const cookie = await cookies();
+  cookie.delete("auth_token");
+  cookie.delete("auth_roles");
+  redirect("/");
 }

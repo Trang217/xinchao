@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ShoppingBag, UserRound } from "lucide-react";
-import { cookies } from "next/headers";
+import { isAdmin, isLogin } from "@/lib/auth";
+import LogoutButton from "../auth/LogoutButton";
+
 
 const navigation = [
   { label: "Home", href: "/" },
@@ -10,9 +12,9 @@ const navigation = [
 ];
 
 export async function Header() {
-  const cookie = await cookies();
-  const token = cookie.get("auth_token")?.value;
-
+  const loggedIn:boolean = await isLogin();
+  const adminUser:boolean = await isAdmin();
+  console.log(adminUser)
   return (
     <header className="main-header">
       <div className="header-inner">
@@ -32,16 +34,19 @@ export async function Header() {
               {item.label}
             </Link>
           ))}
+          { adminUser ? (
+              <Link href="/admin" key="admin">Admin</Link>)
+              : ""}
         </nav>
 
         <div className="header-actions">
-          {token ? (
+          {loggedIn ? (
             <Link className="login-link" href="/profile">
               <UserRound size={17} strokeWidth={1.8} aria-hidden="true" />
               <span>My profile</span>
             </Link>
           ) : (
-            <Link className="login-link" href="/profile">
+            <Link className="login-link" href="/login">
               <UserRound size={17} strokeWidth={1.8} aria-hidden="true" />
               <span>Login</span>
             </Link>
@@ -52,6 +57,8 @@ export async function Header() {
             <span>Cart</span>
             <span className="cart-count">0</span>
           </Link>
+
+          {loggedIn && (<LogoutButton />)}
         </div>
       </div>
       <nav className="mobile-nav" aria-label="Mobile navigation">
