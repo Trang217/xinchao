@@ -1,0 +1,132 @@
+.site-footer {
+  padding: 0 6.25%;
+  background: #25382e;
+  color: #f7f2e8;
+}
+
+.footer-main {
+  width: min(100%, 1440px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr 0.8fr;
+  gap: 42px;
+  padding: 62px 0 51px;
+}
+
+.brand-footer .brand-name {
+  color: #fffaf0;
+}
+
+.brand-footer .brand-name small {
+  color: #c3cabe;
+}
+
+.footer-brand > p {
+  max-width: 235px;
+  margin: 17px 0 18px;
+  color: #c9d0c6;
+  font-size: 11px;
+  line-height: 1.75;
+}
+
+.social-links {
+  display: flex;
+  gap: 9px;
+}
+
+.social-links a {
+  width: 31px;
+  height: 31px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #67766c;
+  border-radius: 50%;
+  color: #f7f2e8;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease;
+}
+
+.social-links a:hover {
+  border-color: var(--terracotta);
+  background: var(--terracotta);
+}
+
+.footer-column h3 {
+  margin: 5px 0 20px;
+  color: #eee8da;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.footer-column p {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 0 0 13px;
+  color: #c9d0c6;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.footer-column p svg {
+  flex: 0 0 auto;
+  color: #d49a76;
+}
+
+.footer-column p a,
+.footer-menu-link {
+  transition: color 180ms ease;
+}
+
+.footer-column p a:hover,
+.footer-menu-link:hover {
+  color: white;
+}
+
+.footer-menu-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  color: #d9c79d;
+  font-size: 10px;
+}
+
+.footer-note {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: #e8c1a8;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19px;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.footer-flower {
+  margin-top: 8px;
+  color: #d49a76;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 24px;
+  font-style: normal;
+}
+
+.footer-bottom {
+  width: min(100%, 1440px);
+  min-height: 47px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  border-top: 1px solid rgba(238, 232, 218, 0.16);
+  color: #c1cabe;
+  font-size: 9px;
+}
+
+.footer-bottom > span:last-child span {
+  color: #d49a76;
+}
+

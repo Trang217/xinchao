@@ -1,0 +1,17 @@
+:root {
+  --cream: #fbf8f1;
+  --cream-deep: #f2ede2;
+  --ink: #25352c;
+  --muted: #72796f;
+  --terracotta: #b94f39;
+  --terracotta-dark: #9f3f2d;
+  --green: #526b4c;
+  --line: #e8e2d7;
+}
+
+@theme inline {
+  --color-background: var(--cream);
+  --color-foreground: var(--ink);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
