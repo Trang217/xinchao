@@ -1,4 +1,4 @@
-import { CartDTO } from "@/types/cart";
+import { AddItemToCartInfo } from "@/types/cart";
 import axios from "axios";
 
 const BASE_URL="/api/backend/cart";
@@ -8,8 +8,8 @@ export async function getShoppingCart() {
   return res.data;
 }
 
-export async function addItemToCart(cartDto: CartDTO) {
-  const res = await axios.post(`${BASE_URL}/items`, cartDto);
+export async function addItemToCart(cartData: AddItemToCartInfo) {
+  const res = await axios.post(`${BASE_URL}/items`, cartData);
   return res.data;
 }
 

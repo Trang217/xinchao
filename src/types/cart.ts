@@ -15,3 +15,8 @@ export interface CartDTO {
   quantity?: number;
   totalAmount?: number;
 }
+
+export interface AddItemToCartInfo {
+  menuId:number,
+  quantity:number
+}

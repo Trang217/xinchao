@@ -14,30 +14,7 @@ import {
   ShieldCheck,
   UserRound,
 } from "lucide-react";
-
-function ProfileAvatar({ size = "large" }: { size?: "small" | "large" }) {
-  const isLarge = size === "large";
-
-  return (
-    <div
-      className={`relative grid shrink-0 place-items-center rounded-full bg-[#e8eee4] text-[#526b4c] ${
-        isLarge ? "size-24 sm:size-28" : "size-17"
-      }`}
-      aria-label={`Default profile picture for`}
-      role="img"
-    >
-      <UserRound
-        className={isLarge ? "size-11 stroke-[1.2]" : "size-8 stroke-[1.3]"}
-        aria-hidden="true"
-      />
-      {isLarge && (
-        <span className="absolute -right-0.5 bottom-0 grid size-9 place-items-center rounded-full border-[3px] border-white bg-[#b94f39] text-white shadow-sm">
-          <Camera size={15} strokeWidth={2} aria-hidden="true" />
-        </span>
-      )}
-    </div>
-  );
-}
+import ProfileAvatar from "@/components/profile/ProfileAvatar";
 
 function ProfileField({
   id,
@@ -135,30 +112,6 @@ function AccountNavigation() {
         </button>
       </div>
     </nav>
-  );
-}
-
-function SectionHeading({
-  eyebrow,
-  title,
-  description,
-}: {
-  eyebrow: string;
-  title: string;
-  description: string;
-}) {
-  return (
-    <div>
-      <p className="mb-1.5 text-[9px] font-bold uppercase tracking-[0.17em] text-[#b94f39]">
-        {eyebrow}
-      </p>
-      <h2 className="font-[Georgia,serif] text-[24px] font-normal leading-tight tracking-[-0.7px] text-[#25352c] sm:text-[27px]">
-        {title}
-      </h2>
-      <p className="mt-2 text-[12px] leading-relaxed text-[#72796f]">
-        {description}
-      </p>
-    </div>
   );
 }
 

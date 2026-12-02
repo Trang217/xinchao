@@ -9,9 +9,9 @@ export async function getAllMenusBySearch(search: string) {
   return res.data;
 }
 
-export async function getAllMenusByCatId(categoryId: number) {
+export async function getAllMenusByCatId(catId: number) {
   const res = await axios.get(`${BASE_URL}/all`, {
-    params: { categoryId }});
+    params: { catId }});
   return res.data;
 }
 
@@ -46,7 +46,7 @@ export async function updateMenu(menuData: UpdateMenuInfo) {
     formData.append("description", menuData.description);
   }
 
-  if(menuData.price){
+  if(menuData.price !== undefined){
     formData.append("price", String(menuData.price));
   }
 
