@@ -1,0 +1,352 @@
+.menuPage {
+  min-height: 60vh;
+  padding: 46px 6.25% 104px;
+  background:
+    radial-gradient(ellipse at 92% 23%, rgba(82, 107, 76, 0.045), transparent 30%),
+    var(--cream);
+}
+
+.menuPage .menuIntro {
+  width: min(100%, 1440px);
+  margin: 0 auto;
+  text-align: center;
+}
+
+.menuPage .menuEyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin: 0 0 14px;
+  color: var(--terracotta);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.65px;
+  text-transform: uppercase;
+}
+
+.menuPage .eyebrowLine {
+  width: 23px;
+  height: 1px;
+  background: currentColor;
+}
+
+.menuPage .menuTitle {
+  margin: 0;
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(43px, 5vw, 64px);
+  font-weight: 400;
+  letter-spacing: -2.4px;
+  line-height: 1.03;
+}
+
+.menuPage .menuTitle em {
+  color: var(--terracotta);
+  font-weight: 400;
+}
+
+.menuPage .menuDescription {
+  max-width: 440px;
+  margin: 15px auto 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.menuPage .menuContent {
+  width: min(100%, 1260px);
+  margin: 36px auto 0;
+}
+
+.menuPage .categoryScroller {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.menuPage .categoryScroller::-webkit-scrollbar {
+  display: none;
+}
+
+.menuPage .categoryTabs {
+  display: flex;
+  width: max-content;
+  min-width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 2px 0 4px;
+}
+
+.menuPage .categoryButton {
+  min-height: 34px;
+  flex: 0 0 auto;
+  padding: 0 15px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: #f0ede5;
+  color: #687066;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.menuPage .categoryButton:hover {
+  border-color: #d8dfd3;
+  background: #e8eee4;
+  color: var(--green);
+}
+
+.menuPage .categoryButton:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+.menuPage .categoryButtonActive {
+  background: var(--green);
+  color: #fffaf0;
+}
+
+.menuPage .categoryButtonActive:hover {
+  border-color: var(--green);
+  background: #435b3e;
+  color: #fffaf0;
+}
+
+.menuPage .menuGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(24px, 4vw, 58px);
+  row-gap: 34px;
+  margin-top: 23px;
+}
+
+.menuPage .menuCard {
+  min-width: 0;
+  padding: 0 0 4px;
+}
+
+.menuPage .imageStage {
+  position: relative;
+  display: grid;
+  width: 100%;
+  aspect-ratio: 1.48;
+  place-items: center;
+  overflow: hidden;
+}
+
+.menuPage .dishImage {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 320ms cubic-bezier(0.2, 0.6, 0.3, 1);
+}
+
+.menuPage .menuCard:hover .dishImage, .menuPage .menuCard:focus-within .dishImage {
+  transform: scale(1.035);
+}
+
+.menuPage .photoPlaceholder {
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  align-content: center;
+  gap: 10px;
+  color: #899184;
+  transition: color 180ms ease;
+}
+
+.menuPage .menuCard:hover .photoPlaceholder {
+  color: var(--green);
+}
+
+.menuPage .plateOutline {
+  position: absolute;
+  width: 57%;
+  aspect-ratio: 1.45;
+  border: 1px solid rgba(82, 107, 76, 0.16);
+  border-radius: 50%;
+}
+
+.menuPage .placeholderIcon {
+  z-index: 1;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid rgba(82, 107, 76, 0.17);
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--green);
+}
+
+.menuPage .placeholderLabel {
+  z-index: 1;
+  padding: 3px 7px;
+  background: var(--cream);
+  color: #8b9187;
+  font-size: 8px;
+  letter-spacing: 0.1px;
+}
+
+.menuPage .dishHeading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.menuPage .dishName {
+  min-width: 0;
+  margin: 0;
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(15px, 1.35vw, 18px);
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.menuPage .dishPrice {
+  flex: 0 0 auto;
+  margin: 0;
+  color: var(--green);
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.menuPage .dishDescription {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.65;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.menuPage .emptyState {
+  margin: 55px 0 0;
+  color: var(--muted);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .menuPage {
+    padding-right: 5%;
+    padding-left: 5%;
+  }
+
+  .menuPage .menuGrid {
+    column-gap: 27px;
+  }
+
+  .menuPage .categoryTabs {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .menuPage {
+    padding: 35px 5% 72px;
+  }
+
+  .menuPage .menuTitle {
+    font-size: clamp(42px, 11vw, 54px);
+  }
+
+  .menuPage .menuDescription {
+    max-width: 340px;
+    margin-top: 12px;
+    font-size: 11px;
+  }
+
+  .menuPage .menuContent {
+    margin-top: 28px;
+  }
+
+  .menuPage .categoryTabs {
+    gap: 7px;
+    margin-right: -5.55%;
+    padding-right: 5.55%;
+  }
+
+  .menuPage .categoryButton {
+    min-height: 32px;
+    padding: 0 13px;
+    font-size: 9px;
+  }
+
+  .menuPage .menuGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 17px;
+    row-gap: 23px;
+    margin-top: 18px;
+  }
+
+  .menuPage .dishHeading {
+    gap: 6px;
+    margin-top: 5px;
+  }
+
+  .menuPage .dishName {
+    font-size: 15px;
+  }
+
+  .menuPage .dishPrice {
+    font-size: 9px;
+  }
+
+  .menuPage .dishDescription {
+    font-size: 9px;
+  }
+
+  .menuPage .placeholderIcon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .menuPage .placeholderLabel {
+    font-size: 7px;
+  }
+}
+
+@media (max-width: 380px) {
+  .menuPage {
+    padding-right: 4.5%;
+    padding-left: 4.5%;
+  }
+
+  .menuPage .menuGrid {
+    column-gap: 12px;
+  }
+
+  .menuPage .dishName {
+    font-size: 14px;
+  }
+
+  .menuPage .dishPrice {
+    font-size: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menuPage .dishImage, .menuPage .categoryButton {
+    transition: none;
+  }
+}
