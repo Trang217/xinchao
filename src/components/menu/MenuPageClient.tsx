@@ -1,18 +1,18 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { ReactNode, useMemo, useState } from "react";
 import { CategoryTabs } from "./CategoryTabs";
 import { MenuGrid } from "./MenuGrid";
-import { menuCategories, menuItems } from "./menu-data";
+import { menuItems } from "./menu-data";
 import type { MenuCategory } from "./menu-data";
 import { useQuery } from "@tanstack/react-query";
 import { createCategoriesQueryOptions } from "@/queries/category-query-options";
 
-export function MenuPageClient() {
-  const {data: categories, isPending, isError, error, isFetching } = useQuery(createCategoriesQueryOptions());
+export function MenuPageClient({adminAction}: {adminAction: ReactNode}) {
+  const {data, isPending, isError, error, isFetching } = useQuery(createCategoriesQueryOptions());
   const [activeCategory, setActiveCategory] = useState<MenuCategory["id"]>("all");
-
-  console.log("dataaaa", categories)
+  const menuCategories = data.data;
+  console.log("dataaaa", menuCategories)
 
   const visibleItems = useMemo(
     () =>
@@ -36,6 +36,7 @@ export function MenuPageClient() {
           Familiar favorites, fresh herbs and the comfort of a meal made with
           care.
         </p>
+           {adminAction}
       </section>
 
       <div className="menuContent">
@@ -44,6 +45,7 @@ export function MenuPageClient() {
           activeCategory={activeCategory}
           onSelect={setActiveCategory}
         />
+     
         <MenuGrid items={visibleItems} />
       </div>
     </div>

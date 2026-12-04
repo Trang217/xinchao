@@ -7,7 +7,8 @@ export type MenuCategoryId =
 
 export interface MenuCategory {
   id: MenuCategoryId | "all";
-  label: string;
+  name: string;
+  description:string
 }
 
 export interface MenuItem {
@@ -18,15 +19,6 @@ export interface MenuItem {
   imageUrl?: string;
   categoryId: MenuCategoryId;
 }
-
-export const menuCategories: MenuCategory[] = [
-  { id: "all", label: "All" },
-  { id: "appetizers", label: "Appetizers" },
-  { id: "noodles", label: "Noodles & soups" },
-  { id: "rice", label: "Rice plates" },
-  { id: "main-dishes", label: "Main dishes" },
-  { id: "drinks", label: "Drinks" },
-];
 
 export const menuItems: MenuItem[] = [
   {

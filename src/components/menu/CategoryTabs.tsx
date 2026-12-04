@@ -24,7 +24,7 @@ export function CategoryTabs({
             aria-pressed={activeCategory === category.id}
             onClick={() => onSelect(category.id)}
           >
-            {category.label}
+            {category.name}
           </button>
         ))}
       </div>
