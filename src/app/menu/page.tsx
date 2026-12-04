@@ -3,8 +3,14 @@ import { Footer } from "@/components/common/footer";
 import { Header } from "@/components/common/header";
 import { MenuPageClient } from "@/components/menu/MenuPageClient";
 import "./menu.css";
+import { dehydrate, HydrationBoundary, QueryClient } from "@tanstack/react-query";
+import { createCategoriesQueryOptions } from "@/queries/category-query-options";
 
-export default function MenuPage() {
+export default async function MenuPage() {
+  const queryClient = new QueryClient();
+  const categories = await queryClient.query(createCategoriesQueryOptions());
+   console.log(categories);
+   const dehydratedState = dehydrate(queryClient);
   return (
     <>
       <Suspense
@@ -15,7 +21,9 @@ export default function MenuPage() {
         <Header />
       </Suspense>
       <main>
-        <MenuPageClient />
+        <HydrationBoundary state={dehydratedState}>
+          <MenuPageClient />
+        </HydrationBoundary>
       </main>
       <Footer />
     </>

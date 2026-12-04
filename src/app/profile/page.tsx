@@ -293,7 +293,7 @@ function ChangePassword() {
   );
 }
 
-export default async function ProfilePage() {
+async function ProfileContent() {
   await requireLogin();
   return (
     <>
@@ -355,4 +355,12 @@ export default async function ProfilePage() {
       <Footer />
     </>
   );
+}
+
+export default async function ProfilePage() {
+ return (
+  <Suspense fallback={<div>Loading profile...</div>}>
+    <ProfileContent />
+  </Suspense>
+ )
 }

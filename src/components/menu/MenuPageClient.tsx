@@ -5,10 +5,14 @@ import { CategoryTabs } from "./CategoryTabs";
 import { MenuGrid } from "./MenuGrid";
 import { menuCategories, menuItems } from "./menu-data";
 import type { MenuCategory } from "./menu-data";
+import { useQuery } from "@tanstack/react-query";
+import { createCategoriesQueryOptions } from "@/queries/category-query-options";
 
 export function MenuPageClient() {
-  const [activeCategory, setActiveCategory] =
-    useState<MenuCategory["id"]>("all");
+  const {data: categories, isPending, isError, error, isFetching } = useQuery(createCategoriesQueryOptions());
+  const [activeCategory, setActiveCategory] = useState<MenuCategory["id"]>("all");
+
+  console.log("dataaaa", categories)
 
   const visibleItems = useMemo(
     () =>

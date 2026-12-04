@@ -1,7 +1,9 @@
 import { CreateCategoryInfo, UpdateCategoryInfo } from "@/types/category";
 import axios from "axios";
 
-const BASE_URL="/api/backend/categories";
+const BASE_URL = typeof window === "undefined"
+        ? `${process.env.BACKEND_URL}/api/categories`
+        : "/api/backend/categories";
 
 export async function getAllCategories() {
     const res = await axios.get(`${BASE_URL}/all`);
