@@ -7,10 +7,9 @@ interface MenuCardProps {
 }
 
 const formatPrice = (price: number) =>
-  new Intl.NumberFormat("vi-VN", {
+  new Intl.NumberFormat("de-DE", {
     style: "currency",
-    currency: "VND",
-    maximumFractionDigits: 0,
+    currency: "EUR",
   }).format(price);
 
 export function MenuCard({ item }: MenuCardProps) {

@@ -1,17 +1,24 @@
 import { CreateMenuInfo, UpdateMenuInfo } from "@/types/menu";
 import axios from "axios";
 
-const BASE_URL="/api/backend/menu";
+const BASE_URL = typeof window === "undefined"
+        ? `${process.env.BACKEND_URL}/api/menu`
+        : "/api/backend/menu";
 
-export async function getAllMenusBySearch(search: string) {
+export async function getAllMenusBySearch(search?: string) {
   const res = await axios.get(`${BASE_URL}/all`, {
     params: { search}});
   return res.data;
 }
 
-export async function getAllMenusByCatId(catId: number) {
+export async function getAllMenusByCatId(catId?: number) {
   const res = await axios.get(`${BASE_URL}/all`, {
     params: { catId }});
+  return res.data;
+}
+
+export async function getAllMenus() {
+  const res = await axios.get(`${BASE_URL}/all`)
   return res.data;
 }
 

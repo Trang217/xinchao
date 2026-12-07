@@ -3,23 +3,25 @@
 import { ReactNode, useMemo, useState } from "react";
 import { CategoryTabs } from "./CategoryTabs";
 import { MenuGrid } from "./MenuGrid";
-import { menuItems } from "./menu-data";
-import type { MenuCategory } from "./menu-data";
+import type { MenuCategory, MenuItem } from "./menu-data";
 import { useQuery } from "@tanstack/react-query";
 import { createCategoriesQueryOptions } from "@/queries/category-query-options";
+import { createMenuQueryOptions } from "@/queries/menu-query-options";
 
 export function MenuPageClient({adminAction}: {adminAction: ReactNode}) {
-  const {data, isPending, isError, error, isFetching } = useQuery(createCategoriesQueryOptions());
+  const {data:catData} = useQuery(createCategoriesQueryOptions());
+  const { data:menuData } = useQuery(createMenuQueryOptions()
+)
   const [activeCategory, setActiveCategory] = useState<MenuCategory["id"]>("all");
-  const menuCategories = data.data;
-  console.log("dataaaa", menuCategories)
-
+  const menuCategories = catData.data;
+  const menuItems: MenuItem[]= menuData.data;
+console.log(menuItems)
   const visibleItems = useMemo(
     () =>
       activeCategory === "all"
         ? menuItems
         : menuItems.filter((item) => item.categoryId === activeCategory),
-    [activeCategory],
+    [activeCategory, menuItems],
   );
 
   return (

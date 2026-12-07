@@ -6,7 +6,6 @@ import LogoutButton from "../auth/LogoutButton";
 
 const navigation = [
   { label: "Home", href: "/" },
-  { label: "Categories", href: "/categories" },
   { label: "Menu", href: "/menu" },
   { label: "About", href: "/#about" },
   { label: "Contact", href: "/#contact" },

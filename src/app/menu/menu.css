@@ -246,6 +246,276 @@
   text-align: center;
 }
 
+.addMenuDialog {
+  width: min(100% - 32px, 560px);
+  max-width: none;
+  max-height: min(88vh, 760px);
+  margin: auto;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: 0 24px 80px rgba(27, 38, 29, 0.22);
+}
+
+.addMenuDialog::backdrop {
+  background: rgba(26, 34, 27, 0.48);
+  backdrop-filter: blur(5px);
+}
+
+.addMenuDialogHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 29px 30px 21px;
+  border-bottom: 1px solid var(--line);
+}
+
+.addMenuEyebrow {
+  margin: 0 0 8px;
+  color: var(--terracotta);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.addMenuDialogHeader h2 {
+  margin: 0;
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 29px;
+  font-weight: 400;
+  letter-spacing: -0.5px;
+}
+
+.addMenuDialogHeader p:last-child {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.addMenuDialogClose {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  place-items: center;
+  margin: 1px -5px 0 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease;
+}
+
+.addMenuDialogClose:hover {
+  border-color: var(--line);
+  background: var(--cream-deep);
+  color: var(--ink);
+}
+
+.addMenuDialogClose:focus-visible,
+.menuFormButton:focus-visible,
+.menuImageUpload:focus-within {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+.menuForm {
+  padding: 23px 30px 25px;
+}
+
+.menuFormFields {
+  display: grid;
+  gap: 17px;
+}
+
+.menuFormRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.menuFormField {
+  display: grid;
+  min-width: 0;
+  gap: 7px;
+}
+
+.menuFormField > label,
+.menuFormLabel {
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.menuFormField input,
+.menuFormField textarea,
+.menuFormField select {
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 12px;
+  border: 1px solid #ded8cd;
+  border-radius: 5px;
+  outline: none;
+  background: #fffdf9;
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.menuFormField textarea {
+  min-height: 86px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.menuFormField input::placeholder,
+.menuFormField textarea::placeholder {
+  color: #a0a297;
+}
+
+.menuFormField input:focus,
+.menuFormField textarea:focus,
+.menuFormField select:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(82, 107, 76, 0.1);
+}
+
+.menuPriceInput {
+  position: relative;
+}
+
+.menuPriceInput > span {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  color: var(--muted);
+  font-size: 12px;
+  transform: translateY(-50%);
+}
+
+.menuPriceInput input {
+  padding-left: 27px;
+}
+
+.menuImageUpload {
+  display: flex;
+  min-height: 106px;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  padding: 18px;
+  border: 1px dashed #c9c4b8;
+  border-radius: 7px;
+  background: rgba(242, 237, 226, 0.38);
+  cursor: pointer;
+  transition:
+    border-color 180ms ease,
+    background 180ms ease;
+}
+
+.menuImageUpload:hover {
+  border-color: var(--green);
+  background: rgba(82, 107, 76, 0.045);
+}
+
+.menuImageInput {
+  position: absolute;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.menuImageUploadIcon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(82, 107, 76, 0.18);
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--green);
+}
+
+.menuImageUploadText {
+  display: grid;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.menuImageUploadText strong {
+  color: var(--green);
+  font-weight: 600;
+}
+
+.menuImageUploadText small {
+  color: #8c9288;
+  font-size: 10px;
+}
+
+.menuFormFooter {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 23px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.menuFormButton {
+  min-height: 40px;
+  padding: 0 17px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+.menuFormButtonSecondary {
+  border-color: #d8d1c5;
+  background: transparent;
+  color: var(--ink);
+}
+
+.menuFormButtonSecondary:hover {
+  border-color: var(--terracotta);
+  color: var(--terracotta);
+}
+
+.menuFormButtonPrimary {
+  background: var(--terracotta);
+  color: #fffaf3;
+}
+
+.menuFormButtonPrimary:hover {
+  background: var(--terracotta-dark);
+}
+
 @media (max-width: 900px) {
   .menuPage {
     padding-right: 5%;
@@ -262,6 +532,33 @@
 }
 
 @media (max-width: 640px) {
+  .addMenuDialog {
+    width: calc(100% - 24px);
+    max-height: 90vh;
+    border-radius: 10px;
+  }
+
+  .addMenuDialogHeader {
+    padding: 22px 20px 17px;
+  }
+
+  .addMenuDialogHeader h2 {
+    font-size: 25px;
+  }
+
+  .menuForm {
+    padding: 19px 20px 21px;
+  }
+
+  .menuFormRow {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .menuFormFooter {
+    margin-top: 20px;
+  }
+
   .menuPage {
     padding: 35px 5% 72px;
   }

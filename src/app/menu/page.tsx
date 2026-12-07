@@ -6,11 +6,15 @@ import "./menu.css";
 import { dehydrate, HydrationBoundary, QueryClient } from "@tanstack/react-query";
 import { createCategoriesQueryOptions } from "@/queries/category-query-options";
 import AddButtonFromAdmin from "@/components/common/AddButtonFromAdmin";
+import { createMenuQueryOptions } from "@/queries/menu-query-options";
 
 export default async function MenuPage() {
   const queryClient = new QueryClient();
-  const categories = await queryClient.query(createCategoriesQueryOptions());
-  console.log(categories);
+  await Promise.all([
+    queryClient.query(createCategoriesQueryOptions()),
+    queryClient.query(createMenuQueryOptions())]
+  );
+ 
   const dehydratedState = dehydrate(queryClient);
   return (
     <>

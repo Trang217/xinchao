@@ -1,6 +1,6 @@
 import type { ReviewDTO } from "./review";
 
-export interface MenuDTO {
+export interface MenuItem {
   id?: number;
   name: string;
   description?: string;
