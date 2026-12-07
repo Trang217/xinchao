@@ -5,7 +5,6 @@ import { MenuPageClient } from "@/components/menu/MenuPageClient";
 import "./menu.css";
 import { dehydrate, HydrationBoundary, QueryClient } from "@tanstack/react-query";
 import { createCategoriesQueryOptions } from "@/queries/category-query-options";
-import AddButtonFromAdmin from "@/components/common/AddButtonFromAdmin";
 import { createMenuQueryOptions } from "@/queries/menu-query-options";
 
 export default async function MenuPage() {
@@ -27,7 +26,7 @@ export default async function MenuPage() {
       </Suspense>
       <main>
         <HydrationBoundary state={dehydratedState}>
-          <MenuPageClient adminAction={<Suspense fallback={null}><AddButtonFromAdmin title="Add Menu" /></Suspense>} />
+          <MenuPageClient />
         </HydrationBoundary>
       </main>
       <Footer />

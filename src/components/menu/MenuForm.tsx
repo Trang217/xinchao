@@ -1,38 +1,22 @@
 import { createCategoriesQueryOptions } from "@/queries/category-query-options";
+import { createMenuQueryOptions } from "@/queries/menu-query-options";
 import { createMenu } from "@/services/menu";
 import { Category } from "@/types/category";
 import { CreateMenuInfo } from "@/types/menu";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ImagePlus } from "lucide-react";
 import { SubmitEvent } from "react";
 
-export interface MenuFormCategory {
-  id: string | number;
-  name: string;
-}
-
-export interface MenuFormValues {
-  name: string;
-  description: string;
-  price: number;
-  categoryId: number;
-  imageFile: File | null;
-}
-
 interface MenuFormProps {
-  initialValues?: Partial<MenuFormValues>;
   primaryActionLabel?: string;
   onCancel: () => void;
 }
 
-export function MenuForm({
-  initialValues,
-  primaryActionLabel = "Create Dish",
-  onCancel,
-}: MenuFormProps) {
+export function MenuForm({ primaryActionLabel = "Create Dish", onCancel,}: MenuFormProps) {
 
   const { data } = useQuery(createCategoriesQueryOptions());
-  const { mutate,reset, isSuccess, data:menuResponse } = useMutation({
+  const queryClient = useQueryClient()
+  const { mutate,reset,isSuccess, data:menuResponse } = useMutation({
     mutationFn: createMenu,
   })
   const categories: Category[] = data?.data ?? [];
@@ -58,11 +42,19 @@ export function MenuForm({
 
     }
     mutate(menuData, {
-      onSuccess: ()=>{ form.reset() }
+      onSuccess: ()=>{
+         form.reset();
+         
+         queryClient.invalidateQueries({
+          queryKey: createMenuQueryOptions().queryKey
+         })
+
+         setTimeout(() => reset(), 1500);
+        }
     });
   }
   return (
-    <form onSubmit={handleSubmit} onChange={() => reset()} className="menuForm">
+    <form onSubmit={handleSubmit} className="menuForm">
       <div className="menuFormFields">
         <div className="menuFormField">
           <label htmlFor="dish-name">Dish Name</label>

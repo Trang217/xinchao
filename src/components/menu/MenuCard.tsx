@@ -15,6 +15,7 @@ const formatPrice = (price: number) =>
 export function MenuCard({ item }: MenuCardProps) {
   return (
     <article className="menuCard">
+      
       <div className="imageStage">
         {item.imageUrl ? (
           <Image

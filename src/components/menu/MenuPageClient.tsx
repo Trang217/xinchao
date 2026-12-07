@@ -1,17 +1,21 @@
 "use client";
 
-import { ReactNode, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { CategoryTabs } from "./CategoryTabs";
 import { MenuGrid } from "./MenuGrid";
 import type { MenuCategory, MenuItem } from "./menu-data";
 import { useQuery } from "@tanstack/react-query";
 import { createCategoriesQueryOptions } from "@/queries/category-query-options";
 import { createMenuQueryOptions } from "@/queries/menu-query-options";
+import { useAuth } from "@/hook/useAuth";
+import { AddMenuDialog } from "./AddMenuDialog";
 
-export function MenuPageClient({adminAction}: {adminAction: ReactNode}) {
-  const {data:catData} = useQuery(createCategoriesQueryOptions());
-  const { data:menuData } = useQuery(createMenuQueryOptions()
-)
+export function MenuPageClient() {
+  const { data:catData } = useQuery(createCategoriesQueryOptions());
+  const { data:menuData } = useQuery(createMenuQueryOptions());
+  const { isUserAdmin } = useAuth();
+  console.log("role++++",isUserAdmin)
+
   const [activeCategory, setActiveCategory] = useState<MenuCategory["id"]>("all");
   const menuCategories = catData.data;
   const menuItems: MenuItem[]= menuData.data;
@@ -38,7 +42,7 @@ console.log(menuItems)
           Familiar favorites, fresh herbs and the comfort of a meal made with
           care.
         </p>
-           {adminAction}
+        { isUserAdmin && <AddMenuDialog triggerLabel="Create Menu" />}
       </section>
 
       <div className="menuContent">

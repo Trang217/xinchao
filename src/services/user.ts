@@ -1,10 +1,13 @@
 import { UpdateUserInfo } from "@/types/auth";
 import axios from "axios";
 
-const BASE_URL="/api/backend/users";
+const BASE_URL = typeof window === "undefined"
+        ? `${process.env.BACKEND_URL}/api/users`
+        : "/api/backend/users";
 
 export async function getUserDetail(){
   const response = await axios.get(`${BASE_URL}/account`);
+     console.log("User response:", response.data);
   return response.data;
 }
 
