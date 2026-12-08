@@ -45,7 +45,6 @@ export function FeaturedDishes() {
                 <h3>{dish.name}</h3>
                 <p>{dish.description}</p>
               </div>
-              <span className="dish-price">{dish.price}</span>
             </div>
           </article>
         ))}

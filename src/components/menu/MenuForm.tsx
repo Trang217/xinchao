@@ -1,4 +1,4 @@
-import { useCategory } from "@/hook/useCategory";
+import { useCategory, useCreateCat } from "@/hook/useCategory";
 import { Category } from "@/types/category";
 import { CreateMenuInfo } from "@/types/menu";
 import { ImagePlus } from "lucide-react";
@@ -10,7 +10,8 @@ interface MenuFormProps {
 }
 
 export function MenuForm({ primaryActionLabel = "Create Dish", onCancel,}: MenuFormProps) {
-  const { catData:categories, createCatItem, resetCreateCat, isGetCatsSuccess} = useCategory();
+  const { catData:categories, isGetCatsSuccess} = useCategory();
+  const { createCatItem, resetCreateCat } = useCreateCat()
   console.log("cate", categories)
 
   function handleSubmit (formEvent: SubmitEvent<HTMLFormElement>):void{

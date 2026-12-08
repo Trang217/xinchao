@@ -20,7 +20,7 @@ export interface Review {
 
 export const featuredDishes: Dish[] = [
   {
-    name: "Phở Bò",
+    name: "Ramen",
     description: "Slow-simmered beef broth, rice noodles, fresh herbs.",
     price: "$16",
     image:
@@ -32,11 +32,11 @@ export const featuredDishes: Dish[] = [
     description: "A bold, fragrant Hue-style broth with a gentle warmth.",
     price: "$17",
     image:
-      "https://images.unsplash.com/photo-1555126634-323283e090fa?auto=format&fit=crop&w=960&q=85",
+      "https://images.unsplash.com/photo-1597345637412-9fd611e758f3?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     tag: "A little spice",
   },
   {
-    name: "Bánh Mì",
+    name: "Wantan",
     description: "Crisp baguette, lemongrass chicken, pickled vegetables.",
     price: "$12",
     image:
@@ -44,7 +44,7 @@ export const featuredDishes: Dish[] = [
     tag: "Made to order",
   },
   {
-    name: "Gỏi Cuốn",
+    name: "Salad",
     description: "Fresh rice paper rolls, garden herbs, peanut dipping sauce.",
     price: "$10",
     image:

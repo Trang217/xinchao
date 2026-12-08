@@ -1,9 +1,9 @@
 "use client"
-import { useMenu } from "@/hook/useMenu";
+import { useDeleteMenu } from "@/hook/useMenu";
 import { X } from "lucide-react";
 
 export default function DeleteMenuButton({menuId}:{menuId:number}) {
-    const { deleteMenu } = useMenu();
+    const { deleteMenu } = useDeleteMenu();
     function handleDelete() {
     if (window.confirm("Are you sure you want to delete this dish?")) {
       deleteMenu(menuId);
