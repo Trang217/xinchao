@@ -1,9 +1,6 @@
-import { createCategoriesQueryOptions } from "@/queries/category-query-options";
-import { createMenuQueryOptions } from "@/queries/menu-query-options";
-import { createMenu } from "@/services/menu";
+import { useCategory } from "@/hook/useCategory";
 import { Category } from "@/types/category";
 import { CreateMenuInfo } from "@/types/menu";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ImagePlus } from "lucide-react";
 import { SubmitEvent } from "react";
 
@@ -13,13 +10,7 @@ interface MenuFormProps {
 }
 
 export function MenuForm({ primaryActionLabel = "Create Dish", onCancel,}: MenuFormProps) {
-
-  const { data } = useQuery(createCategoriesQueryOptions());
-  const queryClient = useQueryClient()
-  const { mutate,reset,isSuccess, data:menuResponse } = useMutation({
-    mutationFn: createMenu,
-  })
-  const categories: Category[] = data?.data ?? [];
+  const { catData:categories, createCatItem, resetCreateCat, isGetCatsSuccess} = useCategory();
   console.log("cate", categories)
 
   function handleSubmit (formEvent: SubmitEvent<HTMLFormElement>):void{
@@ -41,15 +32,10 @@ export function MenuForm({ primaryActionLabel = "Create Dish", onCancel,}: MenuF
       imageFile: imageFile
 
     }
-    mutate(menuData, {
+    createCatItem(menuData, {
       onSuccess: ()=>{
          form.reset();
-         
-         queryClient.invalidateQueries({
-          queryKey: createMenuQueryOptions().queryKey
-         })
-
-         setTimeout(() => reset(), 1500);
+         setTimeout(() => resetCreateCat(), 1500);
         }
     });
   }
@@ -99,7 +85,7 @@ export function MenuForm({ primaryActionLabel = "Create Dish", onCancel,}: MenuF
               name="categoryId"
             >
               <option value="">Select a category</option>
-              {categories.map((category) => (
+              {categories.map((category: Category) => (
                 <option key={category.id} value={category.id}>
                   {category.name}
                 </option>
@@ -131,8 +117,8 @@ export function MenuForm({ primaryActionLabel = "Create Dish", onCancel,}: MenuF
           </label>
         </div>
       </div>
-      {isSuccess && (
-        <p className="text-green-500">{menuResponse.message}</p>
+      {isGetCatsSuccess && (
+        <p className="text-green-500 text-sm mt-4">Create menu successfully</p>
       )}
 
       <div className="menuFormFooter">

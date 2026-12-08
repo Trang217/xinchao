@@ -11,6 +11,6 @@ export interface UpdateCategoryInfo {
 
 export interface Category {
   id: number;
-  name?: string;
-  description?: string;
+  name: string;
+  description: string;
 }

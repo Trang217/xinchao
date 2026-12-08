@@ -3,29 +3,27 @@
 import { useMemo, useState } from "react";
 import { CategoryTabs } from "./CategoryTabs";
 import { MenuGrid } from "./MenuGrid";
-import type { MenuCategory, MenuItem } from "./menu-data";
-import { useQuery } from "@tanstack/react-query";
-import { createCategoriesQueryOptions } from "@/queries/category-query-options";
-import { createMenuQueryOptions } from "@/queries/menu-query-options";
 import { useAuth } from "@/hook/useAuth";
 import { AddMenuDialog } from "./AddMenuDialog";
+import { useCategory } from "@/hook/useCategory";
+import { useMenu } from "@/hook/useMenu";
+import { Category } from "@/types/category";
+import { MenuItem } from "@/types/menu";
 
 export function MenuPageClient() {
-  const { data:catData } = useQuery(createCategoriesQueryOptions());
-  const { data:menuData } = useQuery(createMenuQueryOptions());
+  const { catData } = useCategory();
+  const { menuData } = useMenu();
   const { isUserAdmin } = useAuth();
-  console.log("role++++",isUserAdmin)
 
-  const [activeCategory, setActiveCategory] = useState<MenuCategory["id"]>("all");
-  const menuCategories = catData.data;
-  const menuItems: MenuItem[]= menuData.data;
-console.log(menuItems)
+  const [activeCategory, setActiveCategory] = useState<Category["id"] | "all">("all");
+
+console.log("menuData", menuData)
   const visibleItems = useMemo(
     () =>
       activeCategory === "all"
-        ? menuItems
-        : menuItems.filter((item) => item.categoryId === activeCategory),
-    [activeCategory, menuItems],
+        ? menuData
+        : menuData.filter((item:MenuItem) => item.categoryId === activeCategory),
+    [activeCategory, menuData],
   );
 
   return (
@@ -47,12 +45,12 @@ console.log(menuItems)
 
       <div className="menuContent">
         <CategoryTabs
-          categories={menuCategories}
+          categories={catData}
           activeCategory={activeCategory}
           onSelect={setActiveCategory}
         />
      
-        <MenuGrid items={visibleItems} />
+        <MenuGrid items={visibleItems} isAdmin={isUserAdmin} />
       </div>
     </div>
   );

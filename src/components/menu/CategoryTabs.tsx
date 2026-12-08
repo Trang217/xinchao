@@ -1,9 +1,9 @@
-import type { MenuCategory } from "./menu-data";
+import { Category } from "@/types/category";
 
 interface CategoryTabsProps {
-  categories: MenuCategory[];
-  activeCategory: MenuCategory["id"];
-  onSelect: (category: MenuCategory["id"]) => void;
+  categories: Category[];
+  activeCategory: Category["id"] | "all";
+  onSelect: (category: Category["id"] | "all") => void;
 }
 
 export function CategoryTabs({

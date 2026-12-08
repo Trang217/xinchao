@@ -1,7 +1,7 @@
 import type { ReviewDTO } from "./review";
 
 export interface MenuItem {
-  id?: number;
+  id: number;
   name: string;
   description?: string;
   price: number;

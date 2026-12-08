@@ -1,9 +1,11 @@
 import Image from "next/image";
 import { ImagePlus } from "lucide-react";
-import type { MenuItem } from "./menu-data";
+import DeleteMenuButton from "./DeleteMenuButton";
+import { MenuItem } from "@/types/menu";
 
 interface MenuCardProps {
   item: MenuItem;
+  isAdmin:boolean | null
 }
 
 const formatPrice = (price: number) =>
@@ -12,10 +14,11 @@ const formatPrice = (price: number) =>
     currency: "EUR",
   }).format(price);
 
-export function MenuCard({ item }: MenuCardProps) {
+export function MenuCard({ item, isAdmin }: MenuCardProps) {
+
   return (
-    <article className="menuCard">
-      
+    <article className="menuCard relative">
+      {isAdmin && <DeleteMenuButton menuId={item.id}/>}
       <div className="imageStage">
         {item.imageUrl ? (
           <Image

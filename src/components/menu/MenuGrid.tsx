@@ -1,11 +1,13 @@
-import type { MenuItem } from "./menu-data";
+
+import { MenuItem } from "@/types/menu";
 import { MenuCard } from "./MenuCard";
 
 interface MenuGridProps {
   items: MenuItem[];
+  isAdmin: boolean | null
 }
 
-export function MenuGrid({ items }: MenuGridProps) {
+export function MenuGrid({ items, isAdmin }: MenuGridProps) {
   if (items.length === 0) {
     return (
       <p className="emptyState" role="status">
@@ -17,7 +19,7 @@ export function MenuGrid({ items }: MenuGridProps) {
   return (
     <div className="menuGrid">
       {items.map((item) => (
-        <MenuCard key={item.id} item={item} />
+        <MenuCard key={item.id} item={item} isAdmin={isAdmin} />
       ))}
     </div>
   );
