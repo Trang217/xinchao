@@ -5,7 +5,7 @@ export function createMenuQueryOptions() {
   return queryOptions({
     queryKey: ['menu'],
     queryFn: () => getAllMenus(),
-    staleTime: 5 * 60 * 1000,
+    staleTime: 24 * 60 * 60 * 1000,
   })
 }
 

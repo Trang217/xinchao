@@ -17,19 +17,9 @@ export default async function MenuPage() {
   const dehydratedState = dehydrate(queryClient);
   return (
     <>
-      <Suspense
-        fallback={
-          <div className="h-22 bg-background" aria-hidden="true" />
-        }
-      >
-        <Header />
-      </Suspense>
-      <main>
-        <HydrationBoundary state={dehydratedState}>
-          <MenuPageClient />
-        </HydrationBoundary>
-      </main>
-      <Footer />
+      <HydrationBoundary state={dehydratedState}>
+        <MenuPageClient />
+      </HydrationBoundary>
     </>
   );
 }
