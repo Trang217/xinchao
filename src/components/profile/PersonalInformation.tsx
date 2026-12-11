@@ -1,13 +1,26 @@
+"use client"
 import { Check, ShieldCheck, UserRound } from "lucide-react";
 import ProfileField from "./ProfileField";
+import { useActionState } from "react";
 
+type User = {
+    name:string,
+    email:string,
+    address:string,
+    phoneNumber:string
+}
+type PersonalInformationProps ={
+    user:User
+}
 
-function PersonalInformation() {
+function PersonalInformation({user}: PersonalInformationProps) {
+    const { name, email, address, phoneNumber} = user;
+    const [ state, formAction, isPedding ] = useActionState()
   return (
     <section
-      id="profile-details"
-      aria-labelledby="personal-information-heading"
-      className="rounded-xl border border-[#e8e2d7] bg-white p-5 shadow-[0_8px_24px_rgba(37,53,44,0.035)] sm:p-7"
+        id="profile-details"
+        aria-labelledby="personal-information-heading"
+        className="rounded-xl border border-[#e8e2d7] bg-white p-5 shadow-[0_8px_24px_rgba(37,53,44,0.035)] sm:p-7"
     >
       <div className="mb-6 flex items-start justify-between gap-4 border-b border-[#f0ece4] pb-5">
         <div>
@@ -29,35 +42,35 @@ function PersonalInformation() {
         </span>
       </div>
 
-      <div className="grid gap-x-5 gap-y-5 sm:grid-cols-2 sm:gap-y-6">
+      <form className="grid gap-x-5 gap-y-5 sm:grid-cols-2 sm:gap-y-6">
         <ProfileField
           id="full-name"
           label="Full name"
-          value=""
+          value={name}
           autoComplete="name"
         />
         <ProfileField
           id="email-address"
           label="Email address"
-          value=""
+          value={email}
           type="email"
           autoComplete="email"
         />
         <ProfileField
           id="phone-number"
           label="Phone number"
-          value=""
+          value={phoneNumber}
           type="tel"
           autoComplete="tel"
         />
         <ProfileField
           id="delivery-address"
           label="Delivery address"
-          value=""
+          value={address}
           autoComplete="street-address"
           wide
         />
-      </div>
+      </form>
 
       <div className="mt-6 flex flex-col-reverse items-stretch justify-between gap-3 border-t border-[#f0ece4] pt-5 sm:flex-row sm:items-center">
         <p className="flex items-center gap-1.5 text-[10px] text-[#92978e]">

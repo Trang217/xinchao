@@ -140,3 +140,7 @@ export async function logoutAction(){
   cookie.delete("auth_roles");
   redirect("/");
 }
+export async function getToken(){
+  const cookie = await cookies();
+  return cookie.get("auth_token")?.value;
+}

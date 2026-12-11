@@ -20,3 +20,13 @@ export interface UpdateUserInfo {
   phoneNumber?: string;
   imageFile?:File;
 }
+
+export interface UserDetail {
+  name?: string;
+  email?: string;
+  password?: string;
+  address?: string;
+  phoneNumber?: string;
+  imageFile?:File;
+  profileUrl?:string
+}

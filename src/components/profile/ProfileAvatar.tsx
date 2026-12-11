@@ -1,9 +1,12 @@
-import {
-  Camera,
-  UserRound,
-} from "lucide-react";
+import {Camera, UserRound } from "lucide-react";
+import Image from "next/image";
 
-export default function ProfileAvatar({ size = "large" }: { size?: "small" | "large" }) {
+type ProfileAvatarProps = {
+  size?: "small" | "large",
+  imageUrl?: string
+}
+
+export default function ProfileAvatar({size = "large", imageUrl}: ProfileAvatarProps) {
   const isLarge = size === "large";
 
   return (
@@ -14,10 +17,13 @@ export default function ProfileAvatar({ size = "large" }: { size?: "small" | "la
       aria-label={`Default profile picture for`}
       role="img"
     >
-      <UserRound
+     { imageUrl ? (
+      <Image alt="profile picture" fill src={imageUrl} className="rounded-full object-cover" />
+     )
+     : (<UserRound
         className={isLarge ? "size-11 stroke-[1.2]" : "size-8 stroke-[1.3]"}
         aria-hidden="true"
-      />
+      />)}
       {isLarge && (
         <span className="absolute -right-0.5 bottom-0 grid size-9 place-items-center rounded-full border-[3px] border-white bg-[#b94f39] text-white shadow-sm">
           <Camera size={15} strokeWidth={2} aria-hidden="true" />

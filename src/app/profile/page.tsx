@@ -1,9 +1,7 @@
 import { Suspense } from "react";
 import { requireLogin } from "@/lib/auth";
-import ChangePassword from "@/components/profile/ChangePassword";
-import ProfilePhotoCard from "@/components/profile/ProfilePhotoCard";
 import AccountNavigation from "@/components/profile/AccountNavigation";
-import PersonalInformation from "@/components/profile/PersonalInformation";
+import ProfileClient from "@/components/profile/ProfileClient";
 
 export default async function ProfilePage() {
    return (
@@ -62,11 +60,7 @@ export default async function ProfilePage() {
 async function ProfileContent() {
   await requireLogin();
   return (
-    <div className="flex min-w-0 flex-col gap-5">
-      <ProfilePhotoCard />
-      <PersonalInformation />
-      <ChangePassword />
-    </div>
+    <ProfileClient />
   )
 }
 

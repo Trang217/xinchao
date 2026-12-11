@@ -12,6 +12,15 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  images:{
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "food-app-jenny.s3.eu-north-1.amazonaws.com",
+        pathname: "/**",
+      },
+    ]
+  }
 };
 
 export default nextConfig;

@@ -1,7 +1,7 @@
 import PasswordField from './PasswordField';
 import { ArrowUpRight, LockKeyhole, ShieldCheck } from 'lucide-react';
 
-function ChangePassword() {
+function ChangePassword({userPassword}:{userPassword:string}) {
   return (
     <section
       aria-labelledby="change-password-heading"
