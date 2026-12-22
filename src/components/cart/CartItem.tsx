@@ -1,20 +1,23 @@
+"use client"
 import Image from "next/image";
 import { ImagePlus, Trash2 } from "lucide-react";
-import type { CartItemDisplay } from "./cart-types";
 import { QuantitySelector } from "./QuantitySelector";
+import { CartItemType } from "@/types/cart";
+import { useRemoveItem } from "@/hook/useCart";
 
 interface CartItemProps {
-  item: CartItemDisplay;
+  item: CartItemType;
 }
 
 export function CartItem({ item }: CartItemProps) {
+  const { deleteItem } = useRemoveItem();
   return (
     <article className="cartItem">
       <div className="cartItemImage">
-        {item.imageUrl ? (
+        {item.menu.imageUrl ? (
           <Image
-            src={item.imageUrl}
-            alt={item.name}
+            src={item.menu.imageUrl}
+            alt={item.menu.name}
             width={240}
             height={180}
             unoptimized
@@ -25,7 +28,7 @@ export function CartItem({ item }: CartItemProps) {
           <div
             className="cartImagePlaceholder"
             role="img"
-            aria-label={`Food photo placeholder for ${item.name}`}
+            aria-label={`Food photo placeholder for ${item.menu.name}`}
           >
             <span className="cartImagePlate" aria-hidden="true" />
             <span className="cartImageIcon" aria-hidden="true">
@@ -39,14 +42,14 @@ export function CartItem({ item }: CartItemProps) {
       <div className="cartItemDetails">
         <div className="cartItemTitleRow">
           <div>
-            <h3>{item.name}</h3>
-            <p className="cartItemDescription">{item.description}</p>
+            <h3>{item.menu.name}</h3>
+            <p className="cartItemDescription">{item.menu.description}</p>
           </div>
           <button
             className="cartRemoveButton"
             type="button"
-            disabled
-            aria-label={`Remove ${item.name} (visual placeholder)`}
+            onClick={()=>deleteItem(item.id)}
+            aria-label={`Remove ${item.menu.name} (visual placeholder)`}
             title="Remove item (visual placeholder)"
           >
             <Trash2 size={16} strokeWidth={1.7} aria-hidden="true" />
@@ -56,13 +59,13 @@ export function CartItem({ item }: CartItemProps) {
         <div className="cartItemFooter">
           <div className="cartQuantityBlock">
             <span className="cartMetaLabel">Quantity</span>
-            <QuantitySelector quantity={item.quantity} />
+            <QuantitySelector menuId={item.menu.id} quantity={item.quantity} />
           </div>
           <div className="cartPriceBlock">
             <span className="cartMetaLabel">
-              {item.unitPrice} <span aria-hidden="true">/</span> each
+              {item.pricePerUnit} <span aria-hidden="true">€/</span> each
             </span>
-            <span className="cartItemSubtotal">{item.subtotal}</span>
+            <span className="cartItemSubtotal">{item.subTotal}€</span>
           </div>
         </div>
       </div>

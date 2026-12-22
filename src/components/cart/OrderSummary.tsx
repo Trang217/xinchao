@@ -1,12 +1,9 @@
 import Link from "next/link";
 import { ArrowRight, LockKeyhole } from "lucide-react";
-import type { OrderSummaryDisplay } from "./cart-types";
-
+const DELIVERY_FEE = 1;
 export function OrderSummary({
-  subtotal,
-  deliveryFee,
-  total,
-}: OrderSummaryDisplay) {
+  totalAmount,
+}: {totalAmount:number}) {
   return (
     <aside className="orderSummary" aria-labelledby="order-summary-title">
       <p className="summaryEyebrow">Almost time to eat</p>
@@ -15,17 +12,17 @@ export function OrderSummary({
       <div className="summaryRows">
         <div className="summaryRow">
           <span>Subtotal</span>
-          <span>{subtotal}</span>
+          <span>{totalAmount}€</span>
         </div>
         <div className="summaryRow">
           <span>Delivery fee</span>
-          <span>{deliveryFee}</span>
+          <span>{DELIVERY_FEE}€</span>
         </div>
       </div>
 
       <div className="summaryTotal">
         <span>Total</span>
-        <span>{total}</span>
+        <span>{totalAmount > 0 ? totalAmount + DELIVERY_FEE: 0}€</span>
       </div>
 
       <button

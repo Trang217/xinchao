@@ -1,8 +1,10 @@
-interface QuantitySelectorProps {
-  quantity: number;
-}
+"use client"
 
-export function QuantitySelector({ quantity }: QuantitySelectorProps) {
+import { useDecreaseItem, useIncreaseItem } from "@/hook/useCart";
+
+export function QuantitySelector({ quantity, menuId }: {quantity:number, menuId:number}) {
+  const { increaseItem } = useIncreaseItem();
+  const { decreaseItem } = useDecreaseItem();
   return (
     <div
       className="quantitySelector"
@@ -12,8 +14,8 @@ export function QuantitySelector({ quantity }: QuantitySelectorProps) {
       <button
         className="quantityControl"
         type="button"
-        disabled
-        aria-label="Decrease quantity (visual placeholder)"
+        onClick={() => decreaseItem(menuId)}
+        aria-label="Decrease quantity"
       >
         <span aria-hidden="true">−</span>
       </button>
@@ -23,8 +25,8 @@ export function QuantitySelector({ quantity }: QuantitySelectorProps) {
       <button
         className="quantityControl"
         type="button"
-        disabled
-        aria-label="Increase quantity (visual placeholder)"
+        onClick={() => increaseItem(menuId)}
+        aria-label="Increase quantity"
       >
         <span aria-hidden="true">+</span>
       </button>

@@ -1,19 +1,18 @@
-// import { MenuDTO } from "./menu";
-// export interface CartItemDTO {
-//   id?: number;
-//   quantity: number;
-//   pricePerUnit: number;
-//   subTotal: number;
-//   menu: MenuDTO;
-// }
+import { MenuItem } from "./menu";
+export interface CartItemType {
+  id: number;
+  quantity: number;
+  pricePerUnit: number;
+  subTotal: number;
+  menu: MenuItem;
+}
 
-// export interface CartDTO {
-//   id?: number;
-//   cartItems?: CartItemDTO[];
-//   menuId?: number;
-//   quantity?: number;
-//   totalAmount?: number;
-// }
+export interface CartData {
+  id: number;
+  cartItems?: CartItemType[];
+  quantity?: number;
+  totalAmount?: number;
+}
 
 export interface AddItemToCartInfo {
   menuId:number,

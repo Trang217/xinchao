@@ -1,37 +1,15 @@
+"use client"
 import Link from "next/link";
 import { CartItem } from "@/components/cart/CartItem";
 import { OrderSummary } from "@/components/cart/OrderSummary";
-import type { CartItemDisplay } from "@/components/cart/cart-types";
 import "./cart.css";
-
-const cartItems: CartItemDisplay[] = [
-  {
-    id: 1,
-    name: "Phở Bò",
-    description: "Slow-simmered beef broth, rice noodles and fragrant herbs.",
-    unitPrice: "105.000 ₫",
-    quantity: 2,
-    subtotal: "210.000 ₫",
-  },
-  {
-    id: 2,
-    name: "Bún Bò Huế",
-    description: "A bold, lemongrass-scented broth with a gentle warmth.",
-    unitPrice: "112.000 ₫",
-    quantity: 1,
-    subtotal: "112.000 ₫",
-  },
-  {
-    id: 3,
-    name: "Gỏi Cuốn",
-    description: "Fresh rice paper rolls with garden herbs and peanut sauce.",
-    unitPrice: "68.000 ₫",
-    quantity: 2,
-    subtotal: "136.000 ₫",
-  },
-];
+import { useCart } from "@/hook/useCart";
+import { CartItemType } from "@/types/cart";
 
 export default function CartPage() {
+  const { cartData } = useCart();
+  const cartItems:CartItemType[] = cartData?.cartItems;
+  console.log("cartData", cartData)
   return (
     <main className="cartPage">
       <div className="cartPageInner">
@@ -62,7 +40,7 @@ export default function CartPage() {
               <span>3 lovely choices</span>
             </div>
             <div className="cartItemsList">
-              {cartItems.map((item) => (
+              {cartItems?.map((item) => (
                 <CartItem key={item.id} item={item} />
               ))}
             </div>
@@ -73,9 +51,7 @@ export default function CartPage() {
           </section>
 
           <OrderSummary
-            subtotal="458.000 ₫"
-            deliveryFee="25.000 ₫"
-            total="483.000 ₫"
+            totalAmount={cartData?.totalAmount}
           />
         </div>
       </div>
