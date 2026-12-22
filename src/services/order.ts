@@ -1,9 +1,11 @@
 import { OrderInfo } from "@/types/order";
 import axios from "axios";
 
-const BASE_URL="/api/backend/orders";
+const BASE_URL = typeof window === "undefined"
+        ? `${process.env.BACKEND_URL}/api/orders`
+        : "/api/backend/orders";
 
-export async function getAllOrders(orderStatus: string, page = 0, size = 100) {
+export async function getAllOrders(orderStatus?: string, page = 0, size = 100) {
   const res = await axios.get(`${BASE_URL}/all`, {
     params: {
     orderStatus: orderStatus || null,
