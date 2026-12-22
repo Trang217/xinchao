@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ShoppingBag, UserRound } from "lucide-react";
 import { isAdmin, isLogin } from "@/lib/auth";
 import LogoutButton from "../auth/LogoutButton";
+import CartSumButton from "./CartSumButton";
 
 
 const navigation = [
@@ -52,11 +53,7 @@ export async function Header() {
             </Link>
           )}
 
-          <Link className="cart-link" href="/menu" aria-label="View your cart">
-            <ShoppingBag size={17} strokeWidth={1.8} aria-hidden="true" />
-            <span>Cart</span>
-            <span className="cart-count">0</span>
-          </Link>
+          { <CartSumButton /> }
 
           {loggedIn && (<LogoutButton />)}
         </div>

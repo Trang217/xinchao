@@ -1,7 +1,9 @@
+"use client"
 import Image from "next/image";
 import { ImagePlus } from "lucide-react";
 import DeleteMenuButton from "./DeleteMenuButton";
 import { MenuItem } from "@/types/menu";
+import { useAddItemToCart } from "@/hook/useCart";
 
 interface MenuCardProps {
   item: MenuItem;
@@ -15,7 +17,7 @@ const formatPrice = (price: number) =>
   }).format(price);
 
 export function MenuCard({ item, isAdmin }: MenuCardProps) {
-
+  const { addItem } = useAddItemToCart();
   return (
     <article className="menuCard relative">
       {isAdmin && <DeleteMenuButton menuId={item.id}/>}
@@ -47,6 +49,7 @@ export function MenuCard({ item, isAdmin }: MenuCardProps) {
       <div className="dishHeading">
         <h2 className="dishName">{item.name}</h2>
         <p className="dishPrice">{formatPrice(item.price)}</p>
+        <button onClick={() => addItem({menuId:item.id, quantity: 1})} className="categoryButton">Add to cart</button>
       </div>
       <p className="dishDescription">{item.description}</p>
     </article>

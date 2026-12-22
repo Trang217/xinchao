@@ -1,7 +1,9 @@
 import { AddItemToCartInfo } from "@/types/cart";
 import axios from "axios";
 
-const BASE_URL="/api/backend/cart";
+const BASE_URL = typeof window === "undefined"
+        ? `${process.env.BACKEND_URL}/api/cart`
+        : "/api/backend/cart";
 
 export async function getShoppingCart() {
   const res = await axios.get(`${BASE_URL}`);
