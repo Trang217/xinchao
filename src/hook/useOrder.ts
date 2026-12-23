@@ -1,5 +1,5 @@
 import { createMyOrderQueryOptions } from "@/queries/order-query-options";
-import { placeOrder } from "@/services/order";
+import { getOrderById, placeOrder } from "@/services/order";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 export function useOrder(){
@@ -19,6 +19,18 @@ export function usePlaceOrder(){
     });
 
     return { placeUserOrder, isPlaceOrderSuccess};
+}
+
+export function useOrderById(orderId:number){
+    const { data , isSuccess, isPending} = useQuery({
+        queryKey:["order", orderId],
+        queryFn: () => getOrderById(orderId),
+        gcTime: 5 * 60 * 1000
+    });
+
+    const orderData = data.data ?? null;
+
+    return { orderData, isSuccess, isPending };
 }
 
 

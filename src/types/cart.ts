@@ -12,6 +12,7 @@ export interface CartData {
   cartItems?: CartItemType[];
   quantity?: number;
   totalAmount?: number;
+  deliveryFee:number
 }
 
 export interface AddItemToCartInfo {

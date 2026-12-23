@@ -25,6 +25,7 @@ export function OrderSummary({
         <span>{totalAmount > 0 ? totalAmount + DELIVERY_FEE: 0}€</span>
       </div>
 
+      <Link href="/checkout">
       <button
         className="checkoutButton"
         type="button"
@@ -34,6 +35,7 @@ export function OrderSummary({
         Proceed to Checkout
         <ArrowRight size={16} strokeWidth={1.8} aria-hidden="true" />
       </button>
+      </Link>
       <p className="checkoutPlaceholderNote">
         Checkout is a visual placeholder.
       </p>

@@ -5,7 +5,7 @@ export interface MenuItem {
   name: string;
   description?: string;
   price: number;
-  imageUrl?: string;
+  imageUrl: string;
   categoryId: number;
   imageFile?: File;
   reviews?: ReviewDTO[];

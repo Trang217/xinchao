@@ -1,32 +1,11 @@
+"use client"
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, PenLine } from "lucide-react";
-import { featuredDishes } from "@/components/home/home-data";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import "./checkout.css";
-
-const orderItems = [
-  {
-    name: "Phở Bò",
-    quantity: 1,
-    unitPrice: 16.5,
-    total: 16.5,
-    image: featuredDishes[0].image,
-  },
-  {
-    name: "Bún Bò Huế",
-    quantity: 2,
-    unitPrice: 17.5,
-    total: 35,
-    image: featuredDishes[1].image,
-  },
-  {
-    name: "Gỏi Cuốn",
-    quantity: 1,
-    unitPrice: 8.5,
-    total: 8.5,
-    image: featuredDishes[3].image,
-  },
-];
+import { useAuth } from "@/hook/useAuth";
+import { useCart } from "@/hook/useCart";
+import { CartItemType } from "@/types/cart";
 
 const formatPrice = (amount: number) =>
   new Intl.NumberFormat("de-DE", {
@@ -35,6 +14,12 @@ const formatPrice = (amount: number) =>
   }).format(amount);
 
 export default function CheckoutPage() {
+    const { user } = useAuth();
+    const { cartData } = useCart();
+    const deliveryFee = cartData?.deliveryFee ?? 0;
+    const totalAmount = cartData?.totalAmount ?? 0;
+    const subAmount = totalAmount - deliveryFee;
+    console.log("checkout", user, cartData)
   return (
     <main className="checkoutPage">
       <div className="checkoutPageInner">
@@ -62,7 +47,8 @@ export default function CheckoutPage() {
                     type="text"
                     name="fullName"
                     autoComplete="name"
-                    defaultValue="Linh Nguyen"
+                    defaultValue={user?.name}
+                    disabled
                   />
                 </label>
                 <label className="checkoutField">
@@ -71,7 +57,8 @@ export default function CheckoutPage() {
                     type="email"
                     name="email"
                     autoComplete="email"
-                    defaultValue="linh.nguyen@example.com"
+                    defaultValue={user?.email}
+                     disabled
                   />
                 </label>
                 <label className="checkoutField">
@@ -80,66 +67,19 @@ export default function CheckoutPage() {
                     type="tel"
                     name="phone"
                     autoComplete="tel"
-                    defaultValue="+49 151 23456789"
+                    defaultValue={user?.phoneNumber}
+                    disabled
                   />
                 </label>
-              </div>
-            </section>
 
-            <section
-              className="checkoutSection"
-              aria-labelledby="delivery-title"
-            >
-              <div className="checkoutSectionHeading">
-                <h2 id="delivery-title">Delivery address</h2>
-                <a
-                  className="checkoutEditLink"
-                  href="#delivery-address-fields"
-                  aria-label="Edit delivery address"
-                >
-                  <PenLine size={14} aria-hidden="true" />
-                  Edit address
-                </a>
-              </div>
-              <div
-                className="checkoutFields"
-                id="delivery-address-fields"
-                tabIndex={-1}
-              >
-                <label className="checkoutField checkoutFieldWide">
-                  <span>Street</span>
+                 <label className="checkoutField">
+                  <span>Address</span>
                   <input
                     type="text"
-                    name="street"
-                    autoComplete="address-line1"
-                    defaultValue="Kaiserstraße"
-                  />
-                </label>
-                <label className="checkoutField">
-                  <span>House number</span>
-                  <input
-                    type="text"
-                    name="houseNumber"
-                    autoComplete="address-line2"
-                    defaultValue="24"
-                  />
-                </label>
-                <label className="checkoutField">
-                  <span>Postal code</span>
-                  <input
-                    type="text"
-                    name="postalCode"
-                    autoComplete="postal-code"
-                    defaultValue="60311"
-                  />
-                </label>
-                <label className="checkoutField checkoutFieldWide">
-                  <span>City</span>
-                  <input
-                    type="text"
-                    name="city"
-                    autoComplete="address-level2"
-                    defaultValue="Frankfurt am Main"
+                    name="address"
+                    autoComplete="address"
+                    defaultValue={user?.address}
+                    disabled
                   />
                 </label>
               </div>
@@ -155,26 +95,26 @@ export default function CheckoutPage() {
             <h2 id="summary-title">Order summary</h2>
 
             <ul className="checkoutItems">
-              {orderItems.map((item) => (
-                <li className="checkoutItem" key={item.name}>
+              {cartData?.cartItems.map((item:CartItemType) => (
+                <li className="checkoutItem" key={item.id}>
                   <div className="checkoutItemImage">
                     <Image
-                      src={item.image}
-                      alt={item.name}
+                      src={item.menu.imageUrl}
+                      alt={item.menu.name}
                       fill
                       unoptimized
                       sizes="80px"
                     />
                   </div>
                   <div className="checkoutItemInfo">
-                    <h3>{item.name}</h3>
+                    <h3>{item.menu.name}</h3>
                     <p>
                       Qty {item.quantity} <span aria-hidden="true">·</span>{" "}
-                      {formatPrice(item.unitPrice)} each
+                      {formatPrice(item.pricePerUnit)} each
                     </p>
                   </div>
                   <span className="checkoutItemPrice">
-                    {formatPrice(item.total)}
+                    {formatPrice(item.subTotal)}
                   </span>
                 </li>
               ))}
@@ -183,15 +123,15 @@ export default function CheckoutPage() {
             <div className="checkoutTotals">
               <div className="checkoutTotalRow">
                 <span>Subtotal</span>
-                <span>{formatPrice(60)}</span>
+                <span>{formatPrice(subAmount)}</span>
               </div>
               <div className="checkoutTotalRow">
                 <span>Delivery fee</span>
-                <span>{formatPrice(1)}</span>
+                <span>{formatPrice(deliveryFee)}</span>
               </div>
               <div className="checkoutGrandTotal">
                 <span>Total</span>
-                <span>{formatPrice(61)}</span>
+                <span>{formatPrice(totalAmount)}</span>
               </div>
             </div>
 
