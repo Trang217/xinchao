@@ -7,6 +7,10 @@ import { useAuth } from "@/hook/useAuth";
 import { useCart } from "@/hook/useCart";
 import { CartItemType } from "@/types/cart";
 
+import { usePlaceOrder } from "@/hook/useOrder";
+import { useRouter } from "next/navigation";
+
+
 const formatPrice = (amount: number) =>
   new Intl.NumberFormat("de-DE", {
     style: "currency",
@@ -14,12 +18,21 @@ const formatPrice = (amount: number) =>
   }).format(amount);
 
 export default function CheckoutPage() {
+    const router = useRouter();
+    const { placeUserOrder, isPlaceOrderPending} = usePlaceOrder();
     const { user } = useAuth();
     const { cartData } = useCart();
     const deliveryFee = cartData?.deliveryFee ?? 0;
     const totalAmount = cartData?.totalAmount ?? 0;
     const subAmount = totalAmount - deliveryFee;
     console.log("checkout", user, cartData)
+    function handlePlaceOrder(){
+        placeUserOrder(undefined, {
+            onSuccess: (response) => {
+                router.push(`/payment/${response.data}`)
+            }
+        })
+    }
   return (
     <main className="checkoutPage">
       <div className="checkoutPageInner">
@@ -47,7 +60,7 @@ export default function CheckoutPage() {
                     type="text"
                     name="fullName"
                     autoComplete="name"
-                    defaultValue={user?.name}
+                    value={user?.name ?? ""}
                     disabled
                   />
                 </label>
@@ -57,8 +70,8 @@ export default function CheckoutPage() {
                     type="email"
                     name="email"
                     autoComplete="email"
-                    defaultValue={user?.email}
-                     disabled
+                    value={user?.email ?? ""}
+                    disabled
                   />
                 </label>
                 <label className="checkoutField">
@@ -67,7 +80,7 @@ export default function CheckoutPage() {
                     type="tel"
                     name="phone"
                     autoComplete="tel"
-                    defaultValue={user?.phoneNumber}
+                    value={user?.phoneNumber ?? ""}
                     disabled
                   />
                 </label>
@@ -78,7 +91,7 @@ export default function CheckoutPage() {
                     type="text"
                     name="address"
                     autoComplete="address"
-                    defaultValue={user?.address}
+                    value={user?.address ?? ""}
                     disabled
                   />
                 </label>
@@ -95,7 +108,7 @@ export default function CheckoutPage() {
             <h2 id="summary-title">Order summary</h2>
 
             <ul className="checkoutItems">
-              {cartData?.cartItems.map((item:CartItemType) => (
+              {cartData?.cartItems?.map((item:CartItemType) => (
                 <li className="checkoutItem" key={item.id}>
                   <div className="checkoutItemImage">
                     <Image
@@ -135,8 +148,12 @@ export default function CheckoutPage() {
               </div>
             </div>
 
-            <button className="checkoutPlaceOrder" type="button">
-              Place Order
+            <button className="checkoutPlaceOrder"
+                    type="button" 
+                    onClick={handlePlaceOrder}
+                    disabled={isPlaceOrderPending || !cartData?.cartItems?.length || !user?.address}
+                    >
+              {isPlaceOrderPending ? "Processing your order" : "Place Order"}
               <ArrowRight size={16} strokeWidth={1.8} aria-hidden="true" />
             </button>
           </aside>

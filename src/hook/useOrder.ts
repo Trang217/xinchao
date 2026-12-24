@@ -1,3 +1,4 @@
+import { createCartQueryOptions } from "@/queries/cart-query-options";
 import { createMyOrderQueryOptions } from "@/queries/order-query-options";
 import { getOrderById, placeOrder } from "@/services/order";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -11,14 +12,18 @@ console.log(" ordersData ", data)
 
 export function usePlaceOrder(){
     const queryClient = useQueryClient();
-    const { mutate: placeUserOrder , isSuccess: isPlaceOrderSuccess} = useMutation({
+    const { mutate: placeUserOrder , isSuccess: isPlaceOrderSuccess, isPending:isPlaceOrderPending} = useMutation({
         mutationFn: placeOrder,
-        onSuccess:() => queryClient.invalidateQueries({
-            queryKey: createMyOrderQueryOptions().queryKey
-        })
+        onSuccess:() => {
+            queryClient.invalidateQueries({
+            queryKey: createMyOrderQueryOptions().queryKey });
+
+            queryClient.invalidateQueries({
+            queryKey: createCartQueryOptions().queryKey });
+        }
     });
 
-    return { placeUserOrder, isPlaceOrderSuccess};
+    return { placeUserOrder, isPlaceOrderSuccess, isPlaceOrderPending};
 }
 
 export function useOrderById(orderId:number){
